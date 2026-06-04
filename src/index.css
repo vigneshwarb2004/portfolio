@@ -1,0 +1,229 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Open+Sans:wght@300;400;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Graphic Designer Portfolio - Dark Blue Gradient Design System */
+
+@layer base {
+  :root {
+    /* Light Mode - Sleek Slate/Blue Professional Theme */
+    --deep-navy: 210 40% 96.1%;
+    --royal-blue: 214.3 31.8% 91.4%;
+    --ocean-blue: 221.2 83.2% 53.3%;
+    
+    /* Accent Colors */
+    --electric-blue: 221.2 83.2% 53.3%;
+    --teal: 189 95% 38%;
+    
+    /* Base Colors */
+    --background: 210 40% 98%;
+    --foreground: 222.2 47.4% 11.2%;
+    
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 47.4% 11.2%;
+    
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 47.4% 11.2%;
+    
+    --primary: 221.2 83.2% 53.3%;
+    --primary-foreground: 210 40% 98%;
+    
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+    
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    
+    --accent: 189 95% 38%;
+    --accent-foreground: 0 0% 100%;
+    
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 221.2 83.2% 53.3%;
+    
+    --radius: 0.75rem;
+    
+    /* Custom Gradients */
+    --gradient-primary: linear-gradient(135deg, #f8fafc, #f1f5f9, #e2e8f0);
+    --gradient-accent: linear-gradient(135deg, #2563eb, #0d9488);
+    --gradient-card: linear-gradient(145deg, #ffffff, #f8fafc);
+    
+    /* Glow Effects */
+    --glow-blue: 0 4px 20px rgba(37, 99, 235, 0.12), 0 1px 3px rgba(37, 99, 235, 0.08);
+    --glow-teal: 0 4px 20px rgba(13, 148, 136, 0.12), 0 1px 3px rgba(13, 148, 136, 0.08);
+    --glow-subtle: 0 10px 30px rgba(15, 23, 42, 0.04);
+    
+    /* Shadows */
+    --shadow-elevation: 0 10px 30px -10px rgba(15, 23, 42, 0.08);
+    --shadow-glow: 0 4px 20px rgba(37, 99, 235, 0.12);
+  }
+
+  .dark {
+    /* Dark Blue Gradient Theme */
+    --deep-navy: 217 75% 8%;
+    --royal-blue: 217 68% 32%;
+    --ocean-blue: 214 74% 53%;
+    
+    /* Accent Colors */
+    --electric-blue: 201 100% 58%;
+    --teal: 189 100% 42%;
+    
+    /* Base Colors */
+    --background: 217 75% 8%;
+    --foreground: 0 0% 100%;
+    
+    --card: 217 68% 12%;
+    --card-foreground: 0 0% 100%;
+    
+    --popover: 217 68% 12%;
+    --popover-foreground: 0 0% 100%;
+    
+    --primary: 201 100% 58%;
+    --primary-foreground: 217 75% 8%;
+    
+    --secondary: 214 74% 53%;
+    --secondary-foreground: 0 0% 100%;
+    
+    --muted: 217 68% 20%;
+    --muted-foreground: 210 17% 82%;
+    
+    --accent: 189 100% 42%;
+    --accent-foreground: 0 0% 100%;
+    
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+    
+    --border: 217 68% 20%;
+    --input: 217 68% 20%;
+    --ring: 201 100% 58%;
+    
+    /* Custom Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(var(--deep-navy)), hsl(var(--royal-blue)), hsl(var(--ocean-blue)));
+    --gradient-accent: linear-gradient(135deg, hsl(var(--electric-blue)), hsl(var(--teal)));
+    --gradient-card: linear-gradient(145deg, hsl(var(--royal-blue) / 0.3), hsl(var(--ocean-blue) / 0.1));
+    
+    /* Glow Effects */
+    --glow-blue: 0 0 20px hsl(var(--electric-blue) / 0.5), 0 0 40px hsl(var(--electric-blue) / 0.3);
+    --glow-teal: 0 0 20px hsl(var(--teal) / 0.5), 0 0 40px hsl(var(--teal) / 0.3);
+    --glow-subtle: 0 0 30px hsl(var(--ocean-blue) / 0.4);
+    
+    /* Shadows */
+    --shadow-elevation: 0 10px 30px -10px hsl(var(--deep-navy) / 0.8);
+    --shadow-glow: 0 0 40px hsl(var(--electric-blue) / 0.2);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+    transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+  }
+  
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Open Sans', sans-serif;
+    background: var(--gradient-primary);
+    background-attachment: fixed;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+  }
+  
+  .gradient-text {
+    background: var(--gradient-accent);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
+
+@layer components {
+  .neon-glow {
+    box-shadow: var(--glow-blue);
+    transition: all 0.3s ease;
+  }
+  
+  .neon-glow:hover {
+    box-shadow: 0 0 30px hsl(var(--electric-blue) / 0.7), 0 0 60px hsl(var(--electric-blue) / 0.5);
+    transform: translateY(-2px);
+  }
+  
+  .card-glass {
+    background: var(--gradient-card);
+    backdrop-filter: blur(10px);
+    border: 1px solid hsl(var(--border) / 0.4);
+    box-shadow: var(--shadow-elevation);
+  }
+  
+  .glow-border {
+    position: relative;
+    border: 2px solid transparent;
+    background: linear-gradient(hsl(var(--card)), hsl(var(--card))) padding-box,
+                var(--gradient-accent) border-box;
+  }
+}
+
+@layer utilities {
+  .animate-glow {
+    animation: glow 2s ease-in-out infinite alternate;
+  }
+  
+  @keyframes glow {
+    from {
+      box-shadow: 0 0 10px hsl(var(--electric-blue) / 0.4);
+    }
+    to {
+      box-shadow: 0 0 20px hsl(var(--electric-blue) / 0.8), 0 0 30px hsl(var(--teal) / 0.5);
+    }
+  }
+  
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-20px);
+    }
+  }
+  
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+  
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  .animate-fade-in-up {
+    animation: fadeInUp 0.6s ease-out forwards;
+  }
+  
+  @keyframes slideInLeft {
+    from {
+      opacity: 0;
+      transform: translateX(-50px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+  
+  .animate-slide-in-left {
+    animation: slideInLeft 0.6s ease-out forwards;
+  }
+}
